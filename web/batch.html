@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>整班阅卷 · PaperGrade</title>
+<link rel="stylesheet" href="/batch.css"><script type="module" src="/batch.mjs"></script><link rel="stylesheet" href="/marks.css"></head>
+<body>
+<header><b>✓　阅卷台</b><span>整班批改</span><div class="pen-picker" id="markStyle" role="group" aria-label="批改笔迹"></div><button id="reset">清除批次 / 手动阅卷</button></header>
+<main>
+    <p id="usage" hidden></p>
+<nav id="steps"></nav>
+<div id="alert" role="alert" hidden></div>
+<div id="waiting" hidden><progress id="progress"></progress><span id="waitText"></span><button id="stop">处理完当前任务后暂停</button></div>
+<section id="view"></section>
+</main>
+<dialog id="confirm"><p></p><form method="dialog"><button value="cancel">取消</button><button value="yes" class="primary">确认</button></form></dialog>
+</body></html>

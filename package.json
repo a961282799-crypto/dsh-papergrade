@@ -1,0 +1,56 @@
+{
+  "name": "dsh-papergrade",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Local scan-to-review grading workbench for DeepSeek Harness",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./client": "./client.js"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": "0.3.0-rc.4"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4"
+  },
+  "files": [
+    "index.js",
+    "server.mjs",
+    "recognition.mjs",
+    "feedback.mjs",
+    "deepseek.mjs",
+    "cordis.patch.yml",
+    "web",
+    "engine/worker.py",
+    "engine/requirements.txt",
+    "engine/fixtures/layout.json",
+    "engine/make_fixtures.py",
+    "README.md",
+    "client.js",
+    "engine/documents.py",
+    "engine/wechat.py",
+    "grading.mjs",
+    "workflow.mjs",
+    "inference.mjs",
+    "wire.mjs"
+  ],
+  "scripts": {
+    "start": "node server.mjs",
+    "pretest": "python -B engine/make_fixtures.py",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}

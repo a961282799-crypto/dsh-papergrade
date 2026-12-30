@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>阅卷台 · PaperGrade</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+<link rel="stylesheet" href="/marks.css"></head>
+<body>
+  <header>
+    <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="36" height="36" rx="11" fill="#203e38"/>
+      <path d="M9.5 18.5l5.9 5.5L27 11" stroke="#c7ee93" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg><strong>阅卷台</strong><span>PaperGrade</span></div>
+    <div class="privacy"><i></i>本机阅卷台 · 发送给 DeepSeek 前需授权</div>
+    <div class="pen-picker" id="markStyle" role="group" aria-label="批改笔迹"></div><button id="destroy" class="quiet" hidden>清除本批</button>
+  </header>
+  <main>
+    <p id="usage" hidden></p>
+    <div id="progress" aria-label="批改步骤"></div>
+    <div id="message" aria-live="polite" hidden></div>
+    <div id="busy" role="status" hidden>处理中…</div>
+    <section id="start">
+      <div class="eyebrow">PAPERGRADE &nbsp; / &nbsp; 教师工作台</div>
+      <h1>批改整班试卷</h1>
+      <p class="lede">导入试卷与标准答案，按学生分卷、生成反馈并匹配家长微信。</p>
+      <button id="batch" class="primary">自动阅卷与家长反馈 →</button>
+      <h2>手动标记版式</h2>
+      <p class="lede">框选姓名和作答区，可用 DeepSeek 识别。单选题按答案初判，主观题和疑难项由你复核。</p>
+      <div id="drop" class="card">
+        <svg width="64" height="70" viewBox="0 0 64 70" aria-hidden="true">
+          <rect x="4" y="9" width="43" height="53" rx="6" fill="#d8e9d1" transform="rotate(-9 26 36)"/>
+          <rect x="13" y="4" width="44" height="56" rx="6" fill="white" stroke="#295849" stroke-width="1.8"/>
+          <path d="M22 17h25M22 25h17M22 33h9" fill="none" stroke="#a3b5aa" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="46" cy="49" r="15" fill="#215647"/>
+          <path d="M46 56V42m-6 6 6-6 6 6" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <h2>拖入一份扫描 PDF</h2>
+        <p>每页一位学生，同一批建议使用相同版式。支持按页单独调整。</p>
+        <div class="row center"><button id="choose" class="primary">选择试卷 PDF</button><button id="demo">试试虚构样卷</button></div>
+        <input id="pdfFile" type="file" accept=".pdf,application/pdf" hidden>
+      </div>
+      <p class="subtle">建议先试样卷。题目需要提供标准答案；手写姓名以老师确认为准。</p>
+    </section>
+    <section id="desk" hidden>
+      <div class="toolbar">
+        <div><small id="fileLabel"></small><h2 id="pageTitle">标记版式</h2></div>
+        <div class="row compact">
+          <button id="prev" aria-label="上一页">‹</button>
+          <select id="pageSelect" aria-label="试卷页码"></select>
+          <button id="next" aria-label="下一页">›</button>
+          <button id="zoomOut" aria-label="缩小">−</button><b id="scale">100%</b><button id="zoomIn" aria-label="放大">＋</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <section id="sheetPanel" class="card">
+          <div class="legend" id="hint"></div>
+          <div id="scroll">
+            <div id="paper">
+              <img id="preview" alt="当前页试卷原图" draggable="false">
+              <svg id="paint" aria-label="在预览上框选区域" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+        </section>
+        <section id="panel" class="card"></section>
+      </div>
+    </section>
+  </main>
+  <dialog id="ask"><p id="askText"></p><form method="dialog" class="row"><button value="cancel">取消</button><button class="primary" value="yes">确认</button></form></dialog>
+</body>
+</html>

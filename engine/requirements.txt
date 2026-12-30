@@ -1,0 +1,5 @@
+PyMuPDF>=1.24.11,<2
+Pillow>=10.4,<14
+defusedxml>=0.7.1,<1
+pywinauto>=0.6.9,<1; sys_platform == "win32"
+pywin32>=306; sys_platform == "win32"
